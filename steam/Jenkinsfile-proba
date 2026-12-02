@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(name: 'PROBA_BLEDU', defaultValue: false, description: 'Wylaczenie pobierania nowosci od tworcow')
+    }
+
+    stages {
+
+        stage('Nowosci od tworcow') {
+            steps {
+                echo 'Latest news from the creators:'
+                WarnError('Proba bledu pobierania nowosci od tworcow.') {
+                    powershell './steam/proba-nowosci.ps1'
+                }
+            }
+        }
+
+        stage('Gamers online') {
+            steps {
+                echo 'Number of gamers online:'
+                powershell './steam/gracze.ps1'
+            }
+        }
+    }
+}
