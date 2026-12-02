@@ -8,7 +8,7 @@ Write-Output "Game name: $($json.'620'.data.name)"
 
 $cena_currency = $json.'620'.data.price_overview.currency
 Write-Output "Game currency: $cena_currency"
-$cena = $json.'620'.data.price_overview.final / 100 / $cena_currency
+$cena = $json.'620'.data.price_overview.final / 100 
 
 
 if ([string]::IsNullOrWhiteSpace($cena)) {
@@ -18,5 +18,5 @@ elseif ($cena -eq 0 -or $cena -eq "0" -or $cena -match "free|darmow") {
     Write-Output "Game is free to play"
 }
 else {
-    Write-Output "Game price $cena PLN"
+    Write-Output "Game price $cena $cena_currency"
 }
